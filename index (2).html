@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyra — Building Tomorrow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --c-black: #0e0e0e;
+      --c-white: #f9f8f5;
+      --c-sand: #f2ede4;
+      --c-stone: #c8bfb0;
+      --c-orange: #d45b2b;
+      --c-orange-light: #f0ddd4;
+      --c-text: #1a1a1a;
+      --c-muted: #6b6560;
+      --c-border: #e0d9d0;
+      --nav-h: 72px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--c-white);
+      color: var(--c-text);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: rgba(249,248,245,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--c-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--c-black);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--c-orange);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--c-muted);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--c-text); }
+
+    .nav-cta {
+      background: var(--c-black);
+      color: var(--c-white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 4px;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--c-orange) !important; color: white !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 6rem 5vw 6rem 5vw;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-orange);
+      font-weight: 500;
+    }
+
+    .hero-tag::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 2px;
+      background: var(--c-orange);
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      color: var(--c-black);
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--c-orange);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--c-muted);
+      max-width: 38ch;
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--c-orange);
+      color: white;
+      border: none;
+      padding: 0.875rem 2rem;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover { background: #b84e23; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--c-text);
+      border: 1px solid var(--c-border);
+      padding: 0.875rem 2rem;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      border-radius: 4px;
+      cursor: pointer;
+      letter-spacing: 0.03em;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover { border-color: var(--c-text); }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--c-border);
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      color: var(--c-black);
+      letter-spacing: 0.04em;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--c-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero-right {
+      height: 100vh;
+      position: relative;
+      background: var(--c-sand);
+      overflow: hidden;
+    }
+
+    .hero-img-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, #c8bfb0 0%, #a09588 60%, #7a6e64 100%);
+    }
+
+    .hero-building {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 0;
+    }
+
+    /* Construction SVG Illustration */
+    .construction-svg {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 3rem;
+      left: -1.5rem;
+      background: white;
+      border: 1px solid var(--c-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .badge-text {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--c-text);
+    }
+
+    .badge-sub {
+      font-size: 0.7rem;
+      color: var(--c-muted);
+    }
+
+    /* SECTION COMMON */
+    section { padding: 6rem 5vw; }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--c-orange);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      letter-spacing: 0.03em;
+      line-height: 1;
+      color: var(--c-black);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--c-muted);
+      max-width: 52ch;
+      font-weight: 300;
+      line-height: 1.75;
+    }
+
+    /* FEATURES */
+    #features {
+      background: var(--c-sand);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px;
+      margin-top: 3.5rem;
+      border: 1px solid var(--c-border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--c-border);
+    }
+
+    .feature-card {
+      background: var(--c-white);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--c-orange-light);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon svg { width: 22px; height: 22px; stroke: var(--c-orange); }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--c-black);
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--c-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ABOUT / TEAM */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: center;
+    }
+
+    /* ABOUT REDESIGN */
+    .about-photo-col {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 580px;
+    }
+    .about-photo-main {
+      flex: 1;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+    .about-photo-main img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; height: 170px; }
+    .about-photo-sm { border-radius: 8px; overflow: hidden; }
+    .about-photo-sm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-badge-overlay {
+      position: absolute;
+      bottom: 1rem; left: 1rem;
+      background: rgba(10,10,10,0.82);
+      backdrop-filter: blur(6px);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .about-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+    .about-badge-text { font-size: 0.78rem; color: #fff; font-weight: 500; }
+    .about-badge-sub  { font-size: 0.7rem; color: rgba(255,255,255,0.55); }
+    .projects-strip { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.75rem; margin-bottom: 2rem; }
+    .project-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.875rem 1rem;
+      border: 1px solid var(--c-border);
+      border-radius: 6px;
+      background: var(--c-sand);
+    }
+    .project-left { display: flex; align-items: center; gap: 0.75rem; }
+    .project-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-orange); flex-shrink: 0; }
+    .project-name { font-size: 0.875rem; font-weight: 500; color: var(--c-black); }
+    .project-loc  { font-size: 0.75rem; color: var(--c-muted); margin-top: 1px; }
+    .project-badge {
+      font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase;
+      background: var(--c-orange-light); color: var(--c-orange);
+      padding: 0.3rem 0.65rem; border-radius: 4px; font-weight: 500;
+    }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+    .team-card { background: var(--c-sand); border-radius: 6px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .team-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 500; font-size: 0.9rem; color: white; margin-bottom: 0.25rem;
+    }
+    .team-name { font-size: 0.9rem; font-weight: 500; color: var(--c-black); }
+    .team-role { font-size: 0.75rem; color: var(--c-muted); font-weight: 300; }
+
+    /* CONTACT */
+    #contact {
+      background: var(--c-black);
+      color: var(--c-white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: start;
+    }
+
+    #contact h2 { color: var(--c-white); }
+    #contact .section-tag { color: var(--c-stone); }
+    #contact .section-sub { color: var(--c-stone); }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-stone);
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      color: var(--c-white);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      color: var(--c-stone);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      padding: 0.75rem 1rem;
+      color: var(--c-white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .form-group select option { background: #1a1a1a; }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--c-orange);
+    }
+
+    .form-success {
+      display: none;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 4px;
+      padding: 1rem;
+      color: #86efac;
+      font-size: 0.875rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #070707;
+      padding: 2.5rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.6);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--c-orange); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { height: 50vw; }
+      .hero-badge { left: 1rem; }
+      #about { grid-template-columns: 1fr !important; }
+      .about-photo-col { height: 400px; }
+      #contact { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { gap: 1.5rem; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">TY<span>R</span>A</a>
+    <ul class="nav-links">
+      <li><a href="#features">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" style="padding: 0;">
+    <div class="hero-left">
+      <span class="hero-tag">Construction & Development</span>
+      <h1>Building<br /><em>Structures</em><br />That Last</h1>
+      <p class="hero-sub">Tyra delivers precision-engineered construction solutions for commercial, residential, and infrastructure projects across India.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Start Your Project</a>
+        <a href="#features" class="btn-ghost">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">98%</div>
+          <div class="stat-label">Client Satisfaction</div>
+        </div>
+        <div>
+          <div class="stat-num">On-Time</div>
+          <div class="stat-label">Delivery Commitment</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <svg class="construction-svg" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="700" fill="#c4bab0" />
+        <rect x="0" y="400" width="600" height="300" fill="#a09588" />
+        <!-- Buildings background -->
+        <rect x="320" y="200" width="120" height="500" fill="#8a8078" opacity="0.5" />
+        <rect x="420" y="300" width="90" height="400" fill="#7a726a" opacity="0.4" />
+        <!-- Main building under construction -->
+        <rect x="80" y="250" width="220" height="450" fill="#f2ede4" />
+        <rect x="80" y="250" width="220" height="6" fill="#e0d5c8" />
+        <!-- Window grid -->
+        <rect x="100" y="280" width="40" height="50" fill="#d4c8b8" rx="2" />
+        <rect x="150" y="280" width="40" height="50" fill="#d4c8b8" rx="2" />
+        <rect x="200" y="280" width="40" height="50" fill="#d4c8b8" rx="2" />
+        <rect x="100" y="345" width="40" height="50" fill="#d4c8b8" rx="2" />
+        <rect x="150" y="345" width="40" height="50" fill="#d4c8b8" rx="2" />
+        <rect x="200" y="345" width="40" height="50" fill="#d4c8b8" rx="2" />
+        <rect x="100" y="410" width="40" height="50" fill="#ccc0b0" rx="2" />
+        <rect x="150" y="410" width="40" height="50" fill="#ccc0b0" rx="2" />
+        <rect x="200" y="410" width="40" height="50" fill="#ccc0b0" rx="2" />
+        <!-- Crane -->
+        <rect x="295" y="60" width="8" height="300" fill="#d45b2b" />
+        <rect x="190" y="60" width="113" height="8" fill="#d45b2b" />
+        <rect x="295" y="60" width="60" height="8" fill="#b84e23" />
+        <!-- Crane cable -->
+        <line x1="240" y1="68" x2="260" y2="200" stroke="#888" stroke-width="2" />
+        <rect x="248" y="195" width="22" height="18" fill="#e8e0d0" rx="2" />
+        <!-- Scaffolding -->
+        <rect x="300" y="250" width="8" height="450" fill="#b8a898" opacity="0.8" />
+        <rect x="320" y="250" width="8" height="450" fill="#b8a898" opacity="0.8" />
+        <rect x="300" y="300" width="28" height="5" fill="#a09080" opacity="0.8" />
+        <rect x="300" y="360" width="28" height="5" fill="#a09080" opacity="0.8" />
+        <rect x="300" y="420" width="28" height="5" fill="#a09080" opacity="0.8" />
+        <rect x="300" y="480" width="28" height="5" fill="#a09080" opacity="0.8" />
+        <!-- Ground / road -->
+        <rect x="0" y="590" width="600" height="110" fill="#8c8278" />
+        <rect x="0" y="590" width="600" height="8" fill="#7a7068" />
+        <!-- Road markings -->
+        <rect x="50" y="625" width="60" height="6" fill="#b8b0a4" rx="2" opacity="0.5" />
+        <rect x="160" y="625" width="60" height="6" fill="#b8b0a4" rx="2" opacity="0.5" />
+        <rect x="270" y="625" width="60" height="6" fill="#b8b0a4" rx="2" opacity="0.5" />
+        <rect x="380" y="625" width="60" height="6" fill="#b8b0a4" rx="2" opacity="0.5" />
+        <!-- Workers (silhouettes) -->
+        <circle cx="160" cy="244" r="7" fill="#5a5248" />
+        <rect x="155" y="250" width="10" height="20" fill="#5a5248" rx="2" />
+        <circle cx="340" cy="355" r="6" fill="#5a5248" />
+        <rect x="335" y="360" width="9" height="18" fill="#5a5248" rx="2" />
+        <!-- Tyra text overlay -->
+        <text x="90" y="560" font-family="serif" font-size="48" font-weight="700" fill="#d45b2b" opacity="0.12" letter-spacing="6">TYRA</text>
+      </svg>
+
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        <div>
+          <div class="badge-text">Active Projects</div>
+          <div class="badge-sub">3 sites underway · Bangalore</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-tag">What We Do</div>
+    <h2>Full-Spectrum Construction Services</h2>
+    <p class="section-sub">From concept to completion, Tyra manages every phase with precision and accountability.</p>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z" /></svg>
+        </div>
+        <h3>Commercial Construction</h3>
+        <p>Office complexes, retail spaces, and mixed-use developments built to the highest structural standards.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819" /></svg>
+        </div>
+        <h3>Residential Development</h3>
+        <p>Luxury apartments, villas, and housing communities designed for modern living and lasting value.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" /></svg>
+        </div>
+        <h3>Infrastructure & Civil Works</h3>
+        <p>Roads, bridges, drainage systems, and public infrastructure that serves communities for generations.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" /></svg>
+        </div>
+        <h3>Project Management</h3>
+        <p>End-to-end project oversight, timeline management, and transparent reporting from day one.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+        </div>
+        <h3>Green & Sustainable Building</h3>
+        <p>Eco-conscious construction methods, energy-efficient designs, and IGBC-aligned practices.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg fill="none" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        </div>
+        <h3>Renovation & Retrofitting</h3>
+        <p>Structural upgrades, interior refurbishments, and adaptive reuse of existing buildings.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT / TEAM -->
+  <section id="about" style="padding: 6rem 5vw; display: grid; grid-template-columns: 1fr 1fr; gap: 5vw; align-items: start;">
+
+    <!-- Illustration column -->
+    <div class="about-photo-col">
+
+      <!-- Main illustration: building under construction -->
+      <div class="about-photo-main">
+        <svg width="100%" height="100%" viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="background:#f2ede4;">
+          <!-- Sky -->
+          <rect width="480" height="340" fill="#eae4d8"/>
+          <!-- Ground -->
+          <rect y="280" width="480" height="60" fill="#d6cfc3"/>
+          <rect y="278" width="480" height="4" fill="#c4bdb1"/>
+          <!-- Far building -->
+          <rect x="330" y="120" width="100" height="162" fill="#ccc5b9"/>
+          <rect x="340" y="135" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="365" y="135" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="390" y="135" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="340" y="170" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="365" y="170" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="390" y="170" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="340" y="205" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="365" y="205" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <rect x="390" y="205" width="18" height="22" fill="#b8b0a4" rx="1"/>
+          <!-- Main building -->
+          <rect x="60" y="90" width="240" height="192" fill="#f9f6f0"/>
+          <rect x="60" y="90" width="240" height="5" fill="#e0d8cc"/>
+          <!-- Windows row 1 -->
+          <rect x="80"  y="110" width="36" height="42" fill="#ddd7cd" rx="1"/>
+          <rect x="126" y="110" width="36" height="42" fill="#ddd7cd" rx="1"/>
+          <rect x="172" y="110" width="36" height="42" fill="#ddd7cd" rx="1"/>
+          <rect x="218" y="110" width="36" height="42" fill="#ddd7cd" rx="1"/>
+          <!-- Windows row 2 -->
+          <rect x="80"  y="164" width="36" height="42" fill="#d4cec4" rx="1"/>
+          <rect x="126" y="164" width="36" height="42" fill="#d4cec4" rx="1"/>
+          <rect x="172" y="164" width="36" height="42" fill="#d4cec4" rx="1"/>
+          <rect x="218" y="164" width="36" height="42" fill="#d4cec4" rx="1"/>
+          <!-- Windows row 3 partial -->
+          <rect x="80"  y="218" width="36" height="32" fill="#ccc6bc" rx="1"/>
+          <rect x="126" y="218" width="36" height="32" fill="#ccc6bc" rx="1"/>
+          <rect x="172" y="218" width="36" height="32" fill="#ccc6bc" rx="1"/>
+          <rect x="218" y="218" width="36" height="32" fill="#ccc6bc" rx="1"/>
+          <!-- Scaffold left -->
+          <rect x="295" y="90" width="6" height="192" fill="#c4bdb1"/>
+          <rect x="313" y="90" width="6" height="192" fill="#c4bdb1"/>
+          <rect x="295" y="120" width="24" height="4" fill="#b4ada1"/>
+          <rect x="295" y="155" width="24" height="4" fill="#b4ada1"/>
+          <rect x="295" y="190" width="24" height="4" fill="#b4ada1"/>
+          <rect x="295" y="225" width="24" height="4" fill="#b4ada1"/>
+          <!-- Crane vertical -->
+          <rect x="298" y="20" width="7" height="75" fill="#d45b2b"/>
+          <!-- Crane horizontal -->
+          <rect x="180" y="20" width="126" height="7" fill="#d45b2b"/>
+          <!-- Crane counterweight -->
+          <rect x="298" y="20" width="46" height="7" fill="#b84e23"/>
+          <!-- Crane cable -->
+          <line x1="220" y1="27" x2="232" y2="80" stroke="#a09080" stroke-width="1.5"/>
+          <!-- Hook box -->
+          <rect x="224" y="78" width="16" height="12" fill="#ede8e0" rx="1"/>
+          <!-- Worker silhouette 1 -->
+          <circle cx="148" cy="83" r="6" fill="#6b6358"/>
+          <rect x="144" y="89" width="8" height="14" fill="#6b6358" rx="1"/>
+          <!-- Worker silhouette 2 -->
+          <circle cx="308" cy="248" r="5" fill="#6b6358"/>
+          <rect x="304" y="253" width="8" height="13" fill="#6b6358" rx="1"/>
+          <!-- Door -->
+          <rect x="155" y="248" width="50" height="34" fill="#ddd7cd" rx="1"/>
+          <circle cx="200" cy="266" r="2.5" fill="#b4ada1"/>
+        </svg>
+        <div class="about-badge-overlay">
+          <div class="about-badge-dot"></div>
+          <div>
+            <div class="about-badge-text">3 Active Sites</div>
+            <div class="about-badge-sub">Bangalore, Karnataka</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two smaller panels -->
+      <div class="about-photo-row">
+        <!-- Panel 1: Blueprint / plan -->
+        <div class="about-photo-sm">
+          <svg width="100%" height="100%" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="background:#1a3a5c;">
+            <!-- Grid lines -->
+            <line x1="0" y1="30" x2="200" y2="30" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="0" y1="60" x2="200" y2="60" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="0" y1="90" x2="200" y2="90" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="0" y1="120" x2="200" y2="120" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="0" y1="150" x2="200" y2="150" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="40" y1="0" x2="40" y2="170" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="80" y1="0" x2="80" y2="170" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="120" y1="0" x2="120" y2="170" stroke="#2a5a8c" stroke-width="0.5"/>
+            <line x1="160" y1="0" x2="160" y2="170" stroke="#2a5a8c" stroke-width="0.5"/>
+            <!-- Floor plan outline -->
+            <rect x="20" y="20" width="160" height="130" fill="none" stroke="#5ba3e0" stroke-width="1.5"/>
+            <!-- Rooms -->
+            <line x1="100" y1="20" x2="100" y2="150" stroke="#5ba3e0" stroke-width="1.5"/>
+            <line x1="20" y1="85" x2="100" y2="85" stroke="#5ba3e0" stroke-width="1.5"/>
+            <line x1="100" y1="100" x2="180" y2="100" stroke="#5ba3e0" stroke-width="1.5"/>
+            <!-- Doors (arcs) -->
+            <path d="M20 85 Q30 75 40 85" fill="none" stroke="#5ba3e0" stroke-width="1"/>
+            <path d="M100 100 Q110 110 120 100" fill="none" stroke="#5ba3e0" stroke-width="1"/>
+            <!-- Label -->
+            <text x="100" y="162" text-anchor="middle" font-family="monospace" font-size="8" fill="#5ba3e0" opacity="0.8">FLOOR PLAN · TYRA</text>
+          </svg>
+        </div>
+        <!-- Panel 2: Stats card -->
+        <div class="about-photo-sm">
+          <svg width="100%" height="100%" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg" style="background:#f9f6f0;">
+            <!-- Top bar -->
+            <rect width="200" height="6" fill="#d45b2b"/>
+            <!-- Dividers -->
+            <line x1="0" y1="60" x2="200" y2="60" stroke="#e0d9d0" stroke-width="1"/>
+            <line x1="0" y1="115" x2="200" y2="115" stroke="#e0d9d0" stroke-width="1"/>
+            <!-- Label 1 -->
+            <text x="20" y="32" font-family="sans-serif" font-size="9" fill="#a09080" letter-spacing="1">FOUNDED</text>
+            <text x="20" y="50" font-family="sans-serif" font-size="20" font-weight="700" fill="#1a1a1a">2025</text>
+            <!-- Label 2 -->
+            <text x="20" y="85" font-family="sans-serif" font-size="9" fill="#a09080" letter-spacing="1">LOCATION</text>
+            <text x="20" y="105" font-family="sans-serif" font-size="13" font-weight="600" fill="#1a1a1a">Bangalore</text>
+            <!-- Label 3 -->
+            <text x="20" y="135" font-family="sans-serif" font-size="9" fill="#a09080" letter-spacing="1">CLIENT SATISFACTION</text>
+            <text x="20" y="157" font-family="sans-serif" font-size="20" font-weight="700" fill="#d45b2b">98%</text>
+            <!-- Bar -->
+            <rect x="100" y="142" width="80" height="8" fill="#f0ddd4" rx="4"/>
+            <rect x="100" y="142" width="78" height="8" fill="#d45b2b" rx="4"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Text column -->
+    <div>
+      <div class="section-tag">Who We Are</div>
+      <h2>Building Dreams Into Reality</h2>
+      <p class="section-sub">TYRA is a Bangalore-based construction startup specialising in residential, commercial, and industrial projects. Founded with a commitment to excellence, safety, and innovation — we work closely with every client to deliver results that exceed expectations.</p>
+
+      <ul style="list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+        <li style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--c-text);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          Licensed and fully insured
+        </li>
+        <li style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--c-text);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          On-time project delivery, guaranteed
+        </li>
+        <li style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--c-text);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          Quality materials and top workmanship
+        </li>
+        <li style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--c-text);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--c-orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          Transparent pricing, no hidden costs
+        </li>
+      </ul>
+
+      <!-- Active Projects -->
+      <div style="margin-top: 2rem;">
+        <div class="section-tag" style="margin-bottom: 0.75rem;">Active Projects · Bangalore</div>
+        <div class="projects-strip">
+          <div class="project-row">
+            <div class="project-left">
+              <div class="project-dot"></div>
+              <div>
+                <div class="project-name">Whitefield Commercial Complex</div>
+                <div class="project-loc">Whitefield, Bangalore East</div>
+              </div>
+            </div>
+            <span class="project-badge">In Progress</span>
+          </div>
+          <div class="project-row">
+            <div class="project-left">
+              <div class="project-dot"></div>
+              <div>
+                <div class="project-name">HSR Layout Residential Tower</div>
+                <div class="project-loc">HSR Layout, Bangalore South</div>
+              </div>
+            </div>
+            <span class="project-badge">In Progress</span>
+          </div>
+          <div class="project-row">
+            <div class="project-left">
+              <div class="project-dot"></div>
+              <div>
+                <div class="project-name">Hebbal Industrial Warehouse</div>
+                <div class="project-loc">Hebbal, Bangalore North</div>
+              </div>
+            </div>
+            <span class="project-badge">In Progress</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team -->
+      <div class="section-tag" style="margin-bottom: 0.75rem;">Our Team</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar" style="background: #d45b2b;">PR</div>
+          <div class="team-name">Praveen</div>
+          <div class="team-role">Founder & CEO</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background: #7a6e64;">KK</div>
+          <div class="team-name">Kishore Kumar</div>
+          <div class="team-role">Head of Engineering</div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar" style="background: #a09588;">PR</div>
+          <div class="team-name">Praveen</div>
+          <div class="team-role">Site Operations Lead</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div>
+      <div class="section-tag">Get In Touch</div>
+      <h2>Let's Build Something Great</h2>
+      <p class="section-sub">Whether you're planning a new development or need an experienced partner mid-project — we'd love to hear from you.</p>
+
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-label">Website</span>
+          <span class="contact-value">tyra.co.in</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <span class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="167e737a7a7956626f6477387579387f78">[email&#160;protected]</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Location</span>
+          <span class="contact-value">Bangalore, Karnataka, India</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">+91 98400 00000</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="margin-top: 2rem;">
+        <div class="form-success" id="form-success">
+          Your message has been sent. We'll be in touch within 24 hours.
+        </div>
+        <div class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Arjun" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Kumar" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@company.com" />
+          </div>
+          <div class="form-group">
+            <label>Project Type</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Commercial Construction</option>
+              <option>Residential Development</option>
+              <option>Infrastructure & Civil Works</option>
+              <option>Project Management</option>
+              <option>Renovation & Retrofitting</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tell us about your project</label>
+            <textarea rows="4" placeholder="Project location, size, timeline, budget range..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="submitForm()" style="align-self: flex-start; cursor: pointer;">Send Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">TY<span>R</span>A</a>
+    <span class="footer-copy">© 2025 Tyra Construction Pvt. Ltd. · Bangalore · tyra.co.in</span>
+    <ul class="footer-links">
+      <li><a href="#features">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function submitForm() {
+      const form = document.getElementById('contact-form');
+      const success = document.getElementById('form-success');
+      form.style.display = 'none';
+      success.style.display = 'block';
+    }
+
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = doc
